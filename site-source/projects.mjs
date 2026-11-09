@@ -1,5 +1,26 @@
 export const projects = [
   {
+    id:'sahara-velocity',title:'Sahara Velocity',image:'sahara-velocity',cover:'/assets/sahara-velocity-cover.jpg',theme:'sahara-velocity',color:'#17231c',
+    repository:'https://github.com/mouadbusni/sahara-velocity',repositoryName:'mouadbusni / sahara-velocity',
+    liveUrl:'https://sahara-velocity.pages.dev',
+    stack:['React','TypeScript','Vite','Cloudflare Pages'],
+    card:['La route avant la voiture. Une expérience de location pensée pour le voyage.','The journey before the car. A more considered rental experience.'],
+    type:['Site en ligne · Expérience automobile','Live website · Automotive experience'],
+    headline:['La liberté de partir.\nLe choix de voyager.','The freedom to go.\nThe freedom to choose.'],
+    summary:['Un site de location automobile imaginé autour du voyage au Maroc : identité éditoriale, collection de véhicules, Journey Studio interactif et demande de devis.','A Morocco-focused car rental website built around the journey: editorial art direction, vehicle collection, an interactive Journey Studio and rental enquiries.'],
+    challenge:['Dépasser le catalogue automobile classique. Comment aider une personne à choisir un véhicule adapté à son itinéraire, au nombre de passagers et à son budget, sans promettre une disponibilité non vérifiée ?','Go beyond a conventional car catalog. How do you help visitors choose a car for their journey, party size and budget without claiming unverified availability?'],
+    approach:['Une direction visuelle sobre associe photographie pleine largeur, typographie expressive et navigation claire. Le Journey Studio propose trois parcours marocains, filtre les véhicules par capacité et budget, estime le coût de base et transmet le contexte à la demande de devis.','A restrained visual direction pairs full-width photography, expressive typography and clear navigation. The Journey Studio presents three Moroccan route concepts, matches vehicles to capacity and budget, estimates base cost and carries the context into an enquiry.'],
+    decisions:[['Faire du voyage le point d’entrée, avec trois itinéraires d’inspiration marocaine.','Associer nombre de passagers et budget à des recommandations déterministes, sans simuler une réservation.','Créer un parcours responsive de la découverte jusqu’au brouillon de demande par email.'],['Lead with the trip, offering three Morocco-inspired journey concepts.','Match passengers and budget to vehicles through deterministic rules without pretending to book a car.','Design a responsive journey from discovery to an email enquiry draft.']],
+    terrain:[['Direction artistique web','Développement React / TypeScript','Expérience interactive'],['Web art direction','React / TypeScript development','Interactive experience']],
+    note:['Site publié sur Cloudflare Pages. Capture du site réel. Les véhicules et tarifs affichés restent illustratifs : la disponibilité et le devis final demandent une confirmation.','Published on Cloudflare Pages. Real site screenshot. Displayed vehicles and prices remain illustrative; availability and final pricing require confirmation.'],
+    quote:['La meilleure route\ncommence par une idée.','Every great drive\nstarts with an idea.'],
+    sourceFiles:[
+      {path:'JourneyStudio.tsx',label:['Construire le voyage','Build the journey'],detail:['Sélection d’itinéraire, voyageurs, budget et véhicule recommandé.','Route, passenger, budget and vehicle selection.']},
+      {path:'journeyStudio.ts',label:['Recommander sans inventer','Match without guessing'],detail:['Filtrage de capacité, limites de prix et estimation du coût de base.','Capacity filtering, price limits and indicative base cost.']},
+      {path:'App.tsx',label:['Relier toute l’expérience','Connect the experience'],detail:['Navigation, galerie automobile et transmission du contexte à la demande.','Navigation, vehicle gallery and passing journey details to the enquiry.']},
+    ],
+  },
+  {
     id:'aura', title:'AURA', image:'aura', cover:'/assets/aura-cover.svg', theme:'aura', color:'#171714',
     repository:'https://github.com/mouadbusni/AURA-V9-main', repositoryName:'mouadbusni / AURA-V9-main',
     stack:['React','TypeScript','Tailwind CSS','Framer Motion'],

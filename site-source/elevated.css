@@ -89,3 +89,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .hook-footer>div{width:100%;justify-content:space-between;gap:14px}
   .hook-footer a,.hook-footer button{font-size:11px;white-space:nowrap}
 }
+
+/* Sahara Velocity: published work, with live-site access and a verified screenshot. */
+.project-sahara-velocity .project-art{background:#15231b}
+.project-sahara-velocity .repo-cover{filter:saturate(.82)}
+.project-sahara-velocity .project-badge{color:#e9d8b8;border-color:#e1c39d7a;background:#17231ccc}
+.project-source-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px 19px;flex-wrap:wrap}
+.project-source-actions a{display:inline-flex;align-items:center;gap:8px;font-size:12px;min-height:32px;border-bottom:1px solid transparent}
+.project-source-actions a:hover,.project-source-actions a:focus-visible{border-bottom-color:currentColor}
+.project-source-actions .project-visit{font-weight:600;color:#28392d}
+.case-theme-sahara-velocity{--case-bg:#17231d;--case-fg:#f2eee4;--case-accent:#d7bc8c}
+.case-theme-sahara-velocity .case-page-cover{padding:0}
+.case-theme-sahara-velocity .case-page-cover>img{display:block;width:100%;height:auto;max-height:none;object-fit:cover;box-shadow:none}
+.case-repository-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px 26px}
+.case-repository-actions>a{display:inline-flex;align-items:center;gap:12px;min-height:40px;border-bottom:1px solid currentColor}
+.case-repository-actions>a:hover{opacity:.72}
+.case-repository-actions>.case-live-link{font-weight:600}
+@media(max-width:760px){
+ .project-source-actions{gap:4px 12px;justify-content:flex-start}
+ .project-source-actions a{font-size:11px}
+ .project-sahara-velocity .project-source{align-items:flex-start;flex-wrap:wrap}
+ .case-repository-bar{align-items:flex-start;flex-direction:column;gap:12px}
+ .case-repository-actions{justify-content:flex-start;gap:8px 20px}
+ .case-repository-actions>a{font-size:11px}
+}
