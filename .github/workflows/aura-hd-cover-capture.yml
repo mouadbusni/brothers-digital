@@ -1,0 +1,73 @@
+name: Capture verified AURA HD hero for BDA portfolio
+on:
+  push:
+    branches: ['portfolio/aura-hd-cover-2026']
+    paths: ['.github/workflows/aura-hd-cover-capture.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    if: github.ref == 'refs/heads/portfolio/aura-hd-cover-2026'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Capture actual live AURA HD campaign after motion settles
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_EXEC="$(command -v google-chrome || command -v chromium || true)"
+          test -n "$CHROME_EXEC"
+          npm install --prefix /tmp/aura-live-capture --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          node --input-type=module <<'JS'
+          import { chromium } from '/tmp/aura-live-capture/node_modules/playwright-core/index.mjs';
+          const browser=await chromium.launch({executablePath:process.env.CHROME_EXEC,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+          try{
+            const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
+            await page.goto('https://aurapremiumstreetwear.netlify.app/?aura_hd_release=407443cf',{waitUntil:'domcontentloaded',timeout:30000});
+            await page.locator('[data-testid="aura-campaign-hero"]').waitFor({timeout:15000});
+            const img=page.locator('.aura-campaign__visual img');
+            await img.evaluate(image=>image.decode());
+            const state=await img.evaluate(image=>({src:image.currentSrc,width:image.naturalWidth,height:image.naturalHeight}));
+            if(!state.src.includes('aura-campaign-character-hd.webp')||state.width!==2154||state.height!==1598){
+              throw new Error('AURA HD asset not confirmed on the live site: '+JSON.stringify(state));
+            }
+            if(!(await page.locator('#aura-campaign-title').innerText()).includes('PRESENCE.'))throw new Error('Wrong campaign hero');
+            await page.waitForTimeout(2800);
+            const opacity=await page.locator('.aura-campaign').evaluate(el=>Number(getComputedStyle(el.parentElement).opacity));
+            if(opacity<0.99)throw new Error('Page still fading in: '+opacity);
+            await page.screenshot({path:'aura-hd-live.png',fullPage:false,animations:'disabled'});
+            console.log('Captured approved AURA high resolution hero',JSON.stringify(state));
+          }finally{await browser.close()}
+          JS
+      - name: Optimize real HD screenshot for both BDA asset folders
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow
+          python3 - <<'PY'
+          from PIL import Image,ImageOps,ImageStat
+          from pathlib import Path
+          original=Image.open('aura-hd-live.png').convert('RGB')
+          assert original.width>=1200 and original.height>=750,original.size
+          image=ImageOps.fit(original,(1200,750),Image.Resampling.LANCZOS)
+          avg=ImageStat.Stat(image.crop((15,400,220,570))).mean
+          assert sum(avg)/3<115,'Campaign screenshot faded or incorrectly rendered'
+          for fn in ('public/assets/aura-cover.jpg','site-source/assets/aura-cover.jpg'):
+              p=Path(fn);p.parent.mkdir(parents=True,exist_ok=True)
+              image.save(p,'JPEG',quality=86,optimize=True,progressive=True)
+              assert p.stat().st_size>35000
+              print(fn,p.stat().st_size)
+          PY
+      - name: Commit only the two updated AURA screenshots
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/aura-cover.jpg site-source/assets/aura-cover.jpg
+          git diff --cached --quiet && exit 0
+          git commit -m "assets(portfolio): recapture AURA HD hero"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
