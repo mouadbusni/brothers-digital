@@ -7,7 +7,7 @@ A bilingual portfolio for Brothers Digital, an independent studio building websi
 ## What is included
 
 - Separate Home, Work, Services, Studio and Contact pages in French and English.
-- Seven case studies with project filters, gallery and list views, and accessible image previews.
+- Eight case studies with project filters, gallery and list views, and accessible image previews.
 - A custom WebGL homepage sculpture and three distinct Studio scenes for Design, Code and Strategy.
 - Keyboard navigation, reduced-motion support, responsive layouts and local fonts.
 - A guided project brief and an enquiry form backed by Cloudflare D1.

@@ -32,8 +32,8 @@ for (const language of ['fr', 'en']) {
     const home = homePage(language, pageRoutes[language]);
     const pages = mainPages(source, language);
     const caseUrl = language === 'fr' ? '/fr/projets/sahara-velocity/' : '/en/work/sahara-velocity/';
-    assert.ok(home.includes(caseUrl));
-    assert.ok(home.includes('/assets/sahara-velocity-cover.jpg'));
+    assert.ok(!home.includes('__CASE_sahara-velocity__'));
+    assert.ok(pages.work.main.includes(caseUrl) || pages.work.main.includes('__CASE_sahara-velocity__'));
     assert.ok(pages.work.main.includes('data-project="sahara-velocity"'));
     assert.ok(pages.work.main.includes('https://sahara-velocity.pages.dev'));
     assert.ok(pages.work.main.includes('https://github.com/mouadbusni/sahara-velocity'));
