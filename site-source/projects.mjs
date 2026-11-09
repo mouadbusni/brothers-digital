@@ -2,7 +2,6 @@ export const projects = [
   {
     id:'offrue', title:'OFFRUE', image:'offrue', cover:'/assets/offrue-cover.jpg', theme:'offrue', color:'#151515',
     repository:'https://github.com/mouadbusni/AURA-V9-main', repositoryName:'mouadbusni / AURA-V9-main',
-    liveUrl:'https://aurapremiumstreetwear.netlify.app/',
     sourceBranch:'brand/offrue-streetwear',
     liveUrl:'https://offrue.pages.dev/',
     stack:['React','TypeScript','Vite','Cloudflare Pages'],
@@ -68,6 +67,7 @@ export const projects = [
   {
     id:'aura', title:'AURA', image:'aura', cover:'/assets/aura-cover.jpg', theme:'aura', color:'#171714',
     repository:'https://github.com/mouadbusni/AURA-V9-main', repositoryName:'mouadbusni / AURA-V9-main',
+    liveUrl:'https://aurapremiumstreetwear.netlify.app/',
     stack:['React','TypeScript','Tailwind CSS','Framer Motion'],
     card:['Le caractère du streetwear. La logique du commerce.','Streetwear character. Commerce, considered.'],
     type:['Projet personnel · E-commerce','Personal project · E-commerce'],
