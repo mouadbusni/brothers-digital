@@ -1,5 +1,27 @@
 export const projects = [
   {
+    id:'frame-and-fade',title:'Frame & Fade',image:'frame-and-fade',cover:'/assets/frame-and-fade-cover.jpg',theme:'frame-and-fade',color:'#11120D',
+    repository:'https://github.com/mouadbusni/Movie',repositoryName:'mouadbusni / Movie',
+    sourceBranch:'design/frame-and-fade-cinema-2026',
+    liveUrl:'https://frame-and-fade-preview.pages.dev/',
+    stack:['React','TypeScript','Vite','Cloudflare Pages'],
+    card:['Films, séries, souvenirs : votre vidéothèque, tout simplement.','Movies, series, memories: a simpler personal film library.'],
+    type:['Application en ligne · Cinéma et séries','Live web app · Film and series tracker'],
+    headline:['Les histoires qu’on aime.\nAu même endroit.','The stories you love.\nAll in one place.'],
+    summary:['Une application de suivi de films et séries qui privilégie la simplicité : bibliothèque personnelle, notes, liste à voir, progression des épisodes et sauvegardes locales.','An intentionally simple movie and series tracker: personal library, ratings, watchlist, episode progress and local backups.'],
+    challenge:['Les outils de suivi deviennent vite compliqués. Comment offrir une expérience immédiatement compréhensible et utile, même sans compte ni base de données active ?','Tracking tools often become complicated. How can a film library feel immediately useful and easy to understand, even without an account or active database?'],
+    approach:['Une interface claire associant Smoky Black, Olive Drab, Bone et Floral White. Un menu latéral regroupe bibliothèque, favoris à regarder, statistiques et réglages. Les entrées restent dans le navigateur et peuvent être exportées ou restaurées en JSON.','A clear interface built around Smoky Black, Olive Drab, Bone and Floral White. A compact sidebar brings together the library, watchlist, statistics and settings. Entries stay in the browser and can be exported or restored as JSON.'],
+    decisions:[['Retirer les effets superflus pour donner priorité à la recherche, aux filtres et aux actions essentielles.','Permettre d’ajouter, modifier, noter et suivre films et séries avec de vraies données locales.','Offrir une sauvegarde JSON contrôlée et signaler clairement l’absence de synchronisation entre appareils.'],['Remove unnecessary effects to prioritize search, filters and the essential actions.','Let people add, edit, rate and track films and series using real local data.','Provide validated JSON backups and make the lack of cross-device synchronization explicit.']],
+    terrain:[['Design d’interface','Développement React / TypeScript','Application locale et responsive'],['Interface design','React / TypeScript development','Local-first responsive app']],
+    note:['Capture réelle du site déployé. Cette version fonctionne comme bibliothèque locale dans le navigateur : pas de compte obligatoire ni de synchronisation cloud.','Actual screenshot of the deployed site. This version works as a browser-local film library: no account required and no cloud synchronization.'],
+    quote:['Moins de bruit.\nPlus de cinéma.','Less noise.\nMore cinema.'],
+    sourceFiles:[
+      {path:'src/local/LocalApp.tsx',label:['Une bibliothèque vraiment utile','A library that works'],detail:['Ajout, édition, statuts, recherche, statistiques et paramètres intégrés.','Adding, editing, watch status, search, statistics and settings in one place.']},
+      {path:'src/local/library.ts',label:['Garder le contrôle des données','Keep control of the data'],detail:['Validation, filtres, progression et sauvegardes JSON avec import sécurisé.','Validation, filters, progress tracking and safeguarded JSON import/export.']},
+      {path:'src/olive.css',label:['Une identité calme et lisible','A calm, readable identity'],detail:['Quatre couleurs choisies, compositions sobres et affichage mobile adapté.','Four deliberate colors, restrained layouts and responsive presentation.']},
+    ],
+  },
+  {
     id:'sahara-velocity',title:'Sahara Velocity',image:'sahara-velocity',cover:'/assets/sahara-velocity-cover.jpg',theme:'sahara-velocity',color:'#17231c',
     repository:'https://github.com/mouadbusni/sahara-velocity',repositoryName:'mouadbusni / sahara-velocity',
     liveUrl:'https://sahara-velocity.pages.dev',
