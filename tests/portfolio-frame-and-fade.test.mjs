@@ -46,7 +46,7 @@ for (const lang of ['fr','en']){
     assert.ok(pages.work.main.includes('data-project="aura"'));
     assert.ok(pages.work.main.includes('data-project="autopro"'));
   });
-});
+}
 
 test('case description accurately discloses browser-local data and lack of cloud sync',()=>{
   assert.match(project.note[1],/browser-local/);
