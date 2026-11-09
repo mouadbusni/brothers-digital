@@ -65,8 +65,9 @@ export const projects = [
     ],
   },
   {
-    id:'aura', title:'AURA', image:'aura', cover:'/assets/aura-cover.svg', theme:'aura', color:'#171714',
+    id:'aura', title:'AURA', image:'aura', cover:'/assets/aura-cover.jpg', theme:'aura', color:'#171714',
     repository:'https://github.com/mouadbusni/AURA-V9-main', repositoryName:'mouadbusni / AURA-V9-main',
+    liveUrl:'https://aurapremiumstreetwear.netlify.app/',
     stack:['React','TypeScript','Tailwind CSS','Framer Motion'],
     card:['Le caractère du streetwear. La logique du commerce.','Streetwear character. Commerce, considered.'],
     type:['Projet personnel · E-commerce','Personal project · E-commerce'],
@@ -76,7 +77,7 @@ export const projects = [
     approach:['Des pages dédiées et des composants réutilisables structurent le parcours. Les filtres de catégorie et de prix organisent le catalogue ; le panier distingue chaque combinaison de produit, taille et couleur.','Dedicated routes and reusable components structure the journey. Category and price filters organize the catalog; cart state distinguishes each product, size and color combination.'],
     decisions:[['Filtrer par catégorie et prix, puis trier les produits pour faciliter l’exploration.','Gérer les variantes, quantités et totaux dans un contexte React partagé.','Relier catalogue, fiches produit, panier et écrans de commande par une navigation dédiée.'],['Filter by category and price, then sort products to support discovery.','Manage variants, quantities and totals through shared React context.','Connect the catalog, product pages, cart and checkout screens through dedicated routes.']],
     terrain:[['Développement React / TypeScript','Parcours e-commerce','Composants & état partagé'],['React / TypeScript development','E-commerce journeys','Components & shared state']],
-    note:['Projet de développement personnel. Visuel éditorial réalisé pour cette présentation ; code du projet accessible sur GitHub.','Personal development project. Editorial cover created for this presentation; project source available on GitHub.'],
+    note:['Projet de développement personnel. Capture réelle du site AURA en ligne sur Netlify ; code du projet accessible sur GitHub.','Personal development project. Actual screenshot of the public AURA website hosted on Netlify; project source available on GitHub.'],
     quote:['Le style attire.\nLe parcours compte.','Style draws you in.\nThe journey matters.'],
     sourceFiles:[
       {path:'src/pages/ProductsPage.tsx',label:['Explorer le catalogue','Explore the catalog'],detail:['Filtres de catégorie et de prix, tri des produits.','Category and price filters, product sorting.']},
