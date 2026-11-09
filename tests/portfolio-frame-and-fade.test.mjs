@@ -14,7 +14,7 @@ test('Frame & Fade is listed exactly once and its live browser library is linked
   assert.equal(project.liveUrl,'https://frame-and-fade-preview.pages.dev/');
   assert.equal(project.repository,'https://github.com/mouadbusni/Movie');
   assert.equal(project.sourceBranch,'design/frame-and-fade-cinema-2026');
-  assert.equal(projects.length,8);
+  assert.equal(projects.length,9);
 });
 
 test('project card uses a genuine screenshot saved as JPEG, not an invented concept cover',()=>{
@@ -30,13 +30,13 @@ test('project card uses a genuine screenshot saved as JPEG, not an invented conc
 });
 
 for (const lang of ['fr','en']){
-  test(lang+': home feature and gallery include Frame & Fade',()=>{
+  test(lang+': latest home feature is OFFRUE and gallery still includes Frame & Fade',()=>{
     const home=homePage(lang,pageRoutes[lang]);
     const pages=mainPages(source,lang);
     const slug=lang==='fr'?'/fr/projets/frame-and-fade/':'/en/work/frame-and-fade/';
-    assert.match(home,/Frame &amp; Fade/);
-    assert.ok(home.includes(slug));
-    assert.ok(home.includes('/assets/frame-and-fade-cover.jpg'));
+    assert.match(home,/OFFRUE/); // The newest case is featured; Frame & Fade remains in the work gallery.
+    assert.ok(home.includes('offrue/'));
+    assert.ok(home.includes('/assets/offrue-cover.jpg'));
     assert.ok(pages.work.main.includes('data-project="frame-and-fade"'));
     assert.ok(pages.work.main.includes('https://frame-and-fade-preview.pages.dev/'));
     assert.ok(pages.work.main.includes('https://github.com/mouadbusni/Movie'));
