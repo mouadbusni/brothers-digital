@@ -1,5 +1,27 @@
 export const projects = [
   {
+    id:'offrue', title:'OFFRUE', image:'offrue', cover:'/assets/offrue-cover.jpg', theme:'offrue', color:'#151515',
+    repository:'https://github.com/mouadbusni/AURA-V9-main', repositoryName:'mouadbusni / AURA-V9-main',
+    sourceBranch:'brand/offrue-streetwear',
+    liveUrl:'https://offrue.pages.dev/',
+    stack:['React','TypeScript','Vite','Cloudflare Pages'],
+    card:['Streetwear sans compromis. Une marque indépendante et une boutique concept à explorer.','Streetwear without compromise. An independent label and an editorial concept storefront.'],
+    type:['Concept de marque · Boutique streetwear en ligne','Brand concept · Live streetwear storefront'],
+    headline:['Une identité qui se porte.\nUne expérience à explorer.','A point of view you wear.\nA storefront you explore.'],
+    summary:['OFFRUE est un concept de marque streetwear indépendant, créé séparément d’AURA. Son premier drop présente huit pièces dans une boutique éditoriale : images de collection, catalogue filtrable, favoris et panier de prévisualisation.','OFFRUE is an independent streetwear brand concept built separately from AURA. Its first drop presents eight pieces through an editorial storefront with garment imagery, a filterable catalog, saved pieces and a preview bag.'],
+    challenge:['Créer une identité streetwear reconnaissable sans reproduire l’esthétique d’une boutique classique, tout en gardant un parcours clair sur ordinateur et mobile. Ne pas confondre un concept de lancement avec une boutique qui accepte des commandes.','Build a distinctive streetwear identity without copying a conventional storefront, while maintaining a clear desktop and mobile experience. Keep the difference between a launch concept and an order-taking store unmistakable.'],
+    approach:['Une direction artistique associant charbon, ivoire, sauge et orange signal. Le lookbook met les vêtements au premier plan ; les filtres de catégorie, la recherche, les variantes et les favoris dans une page dédiée facilitent l’exploration. Le panier reste une prévisualisation locale.','An art direction system combining charcoal, ivory, sage and signal orange. Garment-first campaign imagery anchors the lookbook, while category filters, search, variants and a dedicated Saved page make browsing easier. The bag remains a browser-local preview.'],
+    decisions:[['Donner le premier rôle au vêtement, avec des images de collection et un ton éditorial affirmé.','Séparer la page des favoris du catalogue pour que l’enregistrement d’une pièce ne masque jamais les autres.','Valider les interactions et le responsive par des tests automatisés, sans activer de commandes ni paiements.'],['Lead with the garment through campaign visuals and a confident editorial identity.','Separate saved items from the main catalog so saving a piece never hides the others.','Test responsive behavior and shopping interactions without enabling real orders or payments.']],
+    terrain:[['Identité & direction artistique','Développement React / TypeScript','E-commerce concept & expérience'],['Brand identity & art direction','React / TypeScript development','E-commerce concept & experience']],
+    note:['Capture réelle du site OFFRUE publié sur Cloudflare Pages. Concept de marque indépendant d’AURA ; les produits, prix, stocks et variantes sont illustratifs. Aucune commande ni paiement n’est proposé.','Real screenshot of OFFRUE on Cloudflare Pages. An independent brand concept separate from AURA; products, prices, inventory and variants are illustrative. Orders and payments are not available.'],
+    quote:['NOT MADE\nTO BLEND IN.','NOT MADE\nTO BLEND IN.'],
+    sourceFiles:[
+      {path:'src/offrue/OffrueApp.tsx',label:['Une boutique, une identité','A storefront with an identity'],detail:['Navigation, recherche, filtres, variantes et interactions du premier drop.','Navigation, search, filters, variants and first-drop interactions.']},
+      {path:'src/offrue/SavedPage.tsx',label:['Les favoris à part','Saved pieces, separate'],detail:['Une page de sélection dédiée, distincte du catalogue et reliée à l’état local.','A dedicated saved collection separate from the main product grid.']},
+      {path:'src/offrue/store.ts',label:['Un état de panier maîtrisé','Predictable bag state'],detail:['Validation des produits et des variantes, quantités et persistance locale.','Validated products and variants, quantities and browser-local persistence.']},
+    ],
+  },
+  {
     id:'frame-and-fade',title:'Frame & Fade',image:'frame-and-fade',cover:'/assets/frame-and-fade-cover.jpg',theme:'frame-and-fade',color:'#11120D',
     repository:'https://github.com/mouadbusni/Movie',repositoryName:'mouadbusni / Movie',
     sourceBranch:'design/frame-and-fade-cinema-2026',
