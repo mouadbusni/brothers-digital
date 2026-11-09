@@ -1,0 +1,76 @@
+name: Capture AURA redesigned live hero for portfolio
+on:
+  push:
+    branches: ['portfolio/aura-hero-recapture-2026']
+    paths:
+      - '.github/workflows/aura-hero-refresh-capture.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screenshot:
+    if: github.ref == 'refs/heads/portfolio/aura-hero-recapture-2026'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout review branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Verify AURA is the newly deployed hero, not the old homepage
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          test -n "$CHROME"
+          "$CHROME" --headless --disable-gpu --no-sandbox --disable-dev-shm-usage \
+            --window-size=1440,900 --virtual-time-budget=6500 \
+            --dump-dom 'https://aurapremiumstreetwear.netlify.app/?hero_release=0099f6dd' \
+            > aura-rendered-dom.html 2>/dev/null
+          grep -q 'data-testid="aura-campaign-hero"' aura-rendered-dom.html
+          grep -q 'PRESENCE.' aura-rendered-dom.html
+          grep -q 'aura-campaign-character.webp' aura-rendered-dom.html
+          if grep -q 'Welcome to AURA' aura-rendered-dom.html; then
+            echo "::error::Old hero still rendered; refusing screenshot update"
+            exit 1
+          fi
+          echo "Verified: newly deployed AURA campaign hero is live"
+      - name: Capture verified live homepage at desktop viewport
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          "$CHROME" --headless --disable-gpu --no-sandbox --disable-dev-shm-usage \
+            --hide-scrollbars --window-size=1440,900 --virtual-time-budget=9500 \
+            --run-all-compositor-stages-before-draw \
+            --screenshot=aura-hero-live.png 'https://aurapremiumstreetwear.netlify.app/?hero_release=0099f6dd'
+          test -s aura-hero-live.png
+      - name: Optimize JPEG in both BDA portfolio asset folders
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps, ImageStat
+          raw=Image.open('aura-hero-live.png').convert('RGB')
+          assert raw.width >= 1200 and raw.height >= 750, raw.size
+          image=ImageOps.fit(raw, (1200,750), Image.Resampling.LANCZOS, centering=(0.5,0.5))
+          stat=ImageStat.Stat(image)
+          assert max(stat.stddev)>15, 'Suspicious blank screenshot'
+          for filename in ('site-source/assets/aura-cover.jpg','public/assets/aura-cover.jpg'):
+              p=Path(filename);p.parent.mkdir(parents=True, exist_ok=True)
+              image.save(p,'JPEG',quality=85,optimize=True,progressive=True)
+              assert p.stat().st_size > 25000
+              print(filename, p.stat().st_size)
+          PY
+      - name: Commit only AURA screenshot replacements to review branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site-source/assets/aura-cover.jpg public/assets/aura-cover.jpg
+          git diff --cached --quiet && exit 0
+          git commit -m "assets(portfolio): refresh AURA cover from verified 2026 live hero"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
