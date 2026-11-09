@@ -113,3 +113,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  .case-repository-actions{justify-content:flex-start;gap:8px 20px}
  .case-repository-actions>a{font-size:11px}
 }
+
+
+/* Frame & Fade — proof from the live local-first movie tracker. */
+.project-frame-and-fade .project-art{background:#11120D}
+.project-frame-and-fade .repo-cover{object-fit:cover;object-position:center top}
+.project-frame-and-fade .project-badge{background:#11120De8;color:#D8CFBC;border-color:#D8CFBC99}
+.project-frame-and-fade .project-visit{color:#565449}
+.case-theme-frame-and-fade{--case-bg:#11120D;--case-fg:#FFFBF4;--case-accent:#D8CFBC}
+.case-theme-frame-and-fade .case-page-cover{padding:0;background:#11120D}
+.case-theme-frame-and-fade .case-page-cover>img{width:100%;height:auto;object-fit:cover;object-position:center top;box-shadow:none}
+@media(max-width:760px){
+ .project-frame-and-fade .project-source{align-items:flex-start;flex-wrap:wrap}
+}

@@ -39,9 +39,9 @@ export function homePage(language, routes) {
       <nav class="discipline-links" aria-label="${t('Découvrir nos disciplines','Explore our disciplines')}">
         ${fields.map(([key,index,title,detail])=>`<a href="${routes.services}?service=${key}"><span class="discipline-index">${index}</span><span><strong>${title}</strong><small>${detail}</small></span><span class="discipline-arrow" aria-hidden="true">↗</span></a>`).join('')}
       </nav>
-      <a class="home-featured" href="${routes.work}sahara-velocity/">
-        <img src="/assets/sahara-velocity-cover.jpg" width="120" height="90" alt="" decoding="async">
-        <span><small>${t('NOUVELLE RÉALISATION EN LIGNE','NEW LIVE PROJECT')}</small><strong>Sahara Velocity</strong><span>${t('Location automobile · Voir l’étude','Car rental · Explore the case')}</span></span><b aria-hidden="true">↗</b>
+      <a class="home-featured" href="${routes.work}frame-and-fade/">
+        <img src="/assets/frame-and-fade-cover.jpg" width="120" height="90" alt="" decoding="async">
+        <span><small>${t('NOUVELLE RÉALISATION EN LIGNE','NEW LIVE PROJECT')}</small><strong>Frame &amp; Fade</strong><span>${t('Cinéma & séries · Voir l’étude','Movie tracker · Explore the case')}</span></span><b aria-hidden="true">↗</b>
       </a>
     </div>
   </section>`;
