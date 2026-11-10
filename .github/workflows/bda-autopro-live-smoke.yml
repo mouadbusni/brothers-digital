@@ -34,3 +34,7 @@ jobs:
           test "$(dd if=/tmp/autopro-v8.webp bs=1 skip=8 count=4 status=none)" = "WEBP"
           test "$(wc -c < /tmp/autopro-v8.webp)" -gt 10000
           echo "Verified real AutoPro V8 WebP cover ($(wc -c < /tmp/autopro-v8.webp) bytes)"
+          curl --fail --location --retry 6 --retry-delay 3 "$BASE/elevated.css" -o /tmp/bda-elevated.css
+          grep -Fq '.case-theme-autopro{--case-bg:#202020;--case-fg:#f4f4f4;--case-accent:#e2263f}' /tmp/bda-elevated.css
+          grep -Fq '.project-autopro .project-art{background:#202020;color:#f4f4f4}' /tmp/bda-elevated.css
+          echo "Verified final AutoPro V8 charcoal/red palette is live"
