@@ -35,3 +35,12 @@ test('BDA project visuals use a real WebP capture in both source and public asse
     assert.equal(bytes.toString('ascii',8,12),'WEBP');
   }
 });
+
+test('BDA AutoPro card and case page use V8 charcoal and red rather than old sage theme',()=>{
+  for(const file of ['site-source/elevated.css','public/elevated.css']){
+    const css=readFileSync(resolve(root,file),'utf8');
+    assert.match(css,/\.project-autopro \.project-art\{background:#202020;color:#f4f4f4\}/);
+    assert.match(css,/\.case-theme-autopro\{--case-bg:#202020;--case-fg:#f4f4f4;--case-accent:#e2263f\}/);
+    assert.match(css,/\.case-theme-autopro \.case-source-grid>a\{background:#242424\}/);
+  }
+});
