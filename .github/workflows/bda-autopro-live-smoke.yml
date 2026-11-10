@@ -1,0 +1,36 @@
+name: BDA PW NOW — public AutoPro case verification
+
+on:
+  push:
+    branches: ['qa/bda-autopro-v8-live-check']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-check:
+    name: Confirm published BDA AutoPro in French and English
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Verify deployed case studies and public image
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=https://brothers-digital.pages.dev
+          for path in /en/work/autopro/ /fr/projets/autopro/; do
+            curl --fail --location --retry 6 --retry-delay 3 --max-time 30 "$BASE$path" -o /tmp/bda-case.html
+            grep -q 'autopro-v8-carstore-preview.mouadbusni.workers.dev' /tmp/bda-case.html
+            grep -q '/assets/autopro-v8-live.webp' /tmp/bda-case.html
+            if grep -q '<title>Sign in required' /tmp/bda-case.html; then
+              echo "Public BDA page requires sign-in: $path"
+              exit 1
+            fi
+            echo "Verified published page $path ($(wc -c < /tmp/bda-case.html) bytes)"
+          done
+          curl --fail --location --retry 6 --retry-delay 3 --max-time 30 "$BASE/assets/autopro-v8-live.webp" -o /tmp/autopro-v8.webp
+          test "$(head -c 4 /tmp/autopro-v8.webp)" = "RIFF"
+          test "$(dd if=/tmp/autopro-v8.webp bs=1 skip=8 count=4 status=none)" = "WEBP"
+          test "$(wc -c < /tmp/autopro-v8.webp)" -gt 10000
+          echo "Verified real AutoPro V8 WebP cover ($(wc -c < /tmp/autopro-v8.webp) bytes)"
