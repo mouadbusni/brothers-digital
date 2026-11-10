@@ -86,7 +86,7 @@ export const projects = [
     ],
   },
   {
-    id:'autopro', title:'AutoPro', image:'autopro', cover:'/assets/autopro-v8-live.jpg', theme:'autopro', color:'#242424',
+    id:'autopro', title:'AutoPro', image:'autopro', cover:'/assets/autopro-v8-live.webp', theme:'autopro', color:'#242424',
     repository:'https://github.com/mouadbusni/Car-parts', repositoryName:'mouadbusni / Car-parts',
     sourceBranch:'design/autopro-v8-header-organization',
     liveUrl:'https://autopro-v8-carstore-preview.mouadbusni.workers.dev/',
