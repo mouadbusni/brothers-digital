@@ -1,0 +1,36 @@
+name: BDA — MoD Portfolio live publication smoke test
+
+on:
+  push:
+    branches: ['qa/mod-portfolio-public-verification']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Verify deployed BDA case pages and real MoD cover
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE='https://brothers-digital.pages.dev'
+          for route in /en/work/fieldnotes/ /fr/projets/fieldnotes/; do
+            curl --fail --location --retry 6 --retry-delay 3 --max-time 40 "$BASE$route" -o /tmp/mod-case.html
+            grep -Fq 'MoD Portfolio' /tmp/mod-case.html
+            grep -Fq 'https://mod-portfolio.pages.dev/' /tmp/mod-case.html
+            grep -Fq '/assets/mod-portfolio-live.webp' /tmp/mod-case.html
+            grep -Fq 'https://github.com/mouadbusni/MoD_Portfolio' /tmp/mod-case.html
+            echo "PASS public case $route ($(wc -c </tmp/mod-case.html) bytes)"
+          done
+          curl --fail --location --retry 6 --retry-delay 3 --max-time 40 "$BASE/assets/mod-portfolio-live.webp" -o /tmp/mod-cover.webp
+          test "$(head -c 4 /tmp/mod-cover.webp)" = 'RIFF'
+          test "$(dd if=/tmp/mod-cover.webp bs=1 skip=8 count=4 status=none)" = 'WEBP'
+          test "$(wc -c </tmp/mod-cover.webp)" -gt 8000
+          echo "PASS real MoD screenshot ($(wc -c </tmp/mod-cover.webp) bytes)"
+          curl --fail --location --retry 6 --retry-delay 3 --max-time 40 'https://mod-portfolio.pages.dev/' -o /tmp/mod-live.html
+          grep -Eqi 'MoD|Mouad' /tmp/mod-live.html
+          echo 'PASS MoD live Cloudflare destination'
