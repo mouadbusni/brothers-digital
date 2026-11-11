@@ -41,7 +41,7 @@ test('case accurately credits the personal project and the no-Gemini experience'
 });
 
 test('actual MoD live capture is a valid WebP in BOTH BDA asset destinations',()=>{
-  assert.equal(mod.cover,'/assets/mod-portfolio-user-framing.webp');
+  assert.equal(mod.cover,'/assets/mod-portfolio-live.webp');
   assert.equal(projectAsset(mod),mod.cover);
   for(const dir of ['public','site-source']){
     const path=resolve(root,dir,'assets/mod-portfolio-live.webp');
