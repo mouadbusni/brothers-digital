@@ -22,17 +22,14 @@ jobs:
             curl --fail --location --retry 6 --retry-delay 3 --max-time 40 "$BASE$route" -o /tmp/mod-case.html
             grep -Fq 'MoD Portfolio' /tmp/mod-case.html
             grep -Fq 'https://mod-portfolio.pages.dev/' /tmp/mod-case.html
-            grep -Fq '/assets/mod-portfolio-live.webp' /tmp/mod-case.html
+            grep -Fq '/assets/mod-portfolio-original.jpeg' /tmp/mod-case.html
             grep -Fq 'https://github.com/mouadbusni/MoD_Portfolio' /tmp/mod-case.html
             echo "PASS public case $route ($(wc -c </tmp/mod-case.html) bytes)"
           done
-          curl --fail --location --retry 6 --retry-delay 3 --max-time 40 "$BASE/assets/mod-portfolio-live.webp" -o /tmp/mod-cover.webp
-          test "$(head -c 4 /tmp/mod-cover.webp)" = 'RIFF'
-          test "$(dd if=/tmp/mod-cover.webp bs=1 skip=8 count=4 status=none)" = 'WEBP'
-          test "$(wc -c </tmp/mod-cover.webp)" -gt 8000
-          test "$(wc -c </tmp/mod-cover.webp)" -eq 23450
-          echo '239939878dd439c407357fe5fa25484821259ea4783320e225453c7e77d2be5e  /tmp/mod-cover.webp' | sha256sum --check --status
-          echo "PASS exact owner-provided MoD cover (SHA-256, 23450 bytes)"
+          curl --fail --location --retry 6 --retry-delay 3 --max-time 40 "$BASE/assets/mod-portfolio-original.jpeg" -o /tmp/mod-cover.jpeg
+          test "$(wc -c </tmp/mod-cover.jpeg)" -eq 234242
+          echo '74a084869cb8bda39148f9df92f6b351fb36202f51799dc49a15b8134a829baf  /tmp/mod-cover.jpeg' | sha256sum --check --status
+          echo "PASS original JPEG unchanged (234242 bytes and exact original SHA-256)"
           curl --fail --location --retry 6 --retry-delay 3 --max-time 40 'https://mod-portfolio.pages.dev/' -o /tmp/mod-live.html
           grep -Eqi 'MoD|Mouad' /tmp/mod-live.html
           echo 'PASS MoD live Cloudflare destination'
