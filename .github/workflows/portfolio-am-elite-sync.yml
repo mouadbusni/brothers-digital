@@ -1,0 +1,37 @@
+name: Synchronize generated AM ELITE DRIVE portfolio content
+
+on:
+  push:
+    branches:
+      - portfolio/am-elite-drive-pw-2026-11
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out portfolio branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          ref: portfolio/am-elite-drive-pw-2026-11
+      - name: Use Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regenerate bilingual portfolio pages and static assets
+        run: node scripts/build-content.mjs
+      - name: Save generated route, sitemap and presentation output to review branch
+        shell: bash
+        run: |
+          git add generated/pages.json public/elevated.css public/sitemap.xml public/robots.txt
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Regenerate FR/EN BDA pages for AM ELITE DRIVE case"
+            git push origin HEAD:refs/heads/portfolio/am-elite-drive-pw-2026-11
+          fi

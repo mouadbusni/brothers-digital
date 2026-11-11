@@ -150,3 +150,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .case-theme-fieldnotes .case-source-grid>a{background:#171128}
 .case-theme-fieldnotes .case-source-grid>a:hover{background:#231937}
 @media(max-width:760px){.project-fieldnotes .project-source{align-items:flex-start;flex-wrap:wrap}}
+
+
+/* AM ELITE DRIVE — published automotive work. Keep BDA's studio identity untouched. */
+.project-am-elite-drive .project-art{background:#0b1019;color:#f4f7fc}
+.project-am-elite-drive .repo-cover{object-fit:cover;object-position:center top}
+.project-am-elite-drive .project-badge{color:#e8f2ff;background:#0b1019e8;border-color:#6299df88}
+.project-am-elite-drive .project-visit{color:#294978}
+.case-theme-am-elite-drive{--case-bg:#0b1019;--case-fg:#f4f7fc;--case-accent:#649bdf}
+.case-theme-am-elite-drive .case-page-cover{padding:0;background:#0b1019}
+.case-theme-am-elite-drive .case-page-cover>img{display:block;width:100%;height:auto;max-height:none;object-fit:cover;object-position:center top;box-shadow:none}
+.case-theme-am-elite-drive .case-code{background:#111a29;border-color:#649bdf55}
+.case-theme-am-elite-drive .case-code-heading .eyebrow,.case-theme-am-elite-drive .source-file-index{color:#9cc3f0}
+.case-theme-am-elite-drive .case-stack li{border-color:#649bdf55;color:#dce9fb}
+.case-theme-am-elite-drive .case-source-grid{background:#649bdf30;border-color:#649bdf30}
+.case-theme-am-elite-drive .case-source-grid>a{background:#142034}
+.case-theme-am-elite-drive .case-source-grid>a:hover{background:#1c304d}
+@media(max-width:760px){.project-am-elite-drive .project-source{align-items:flex-start;flex-wrap:wrap}}

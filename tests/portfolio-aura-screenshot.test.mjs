@@ -10,7 +10,7 @@ const source = readFileSync(new URL('../site-source/index.html', import.meta.url
 test('AURA retains its own portfolio case with the verified public Netlify destination', () => {
   assert.ok(aura, 'AURA case study still exists');
   assert.equal(projects.filter(p => p.id === 'aura').length, 1);
-  assert.equal(projects.length, 9, 'AURA changes should not add a duplicate case study');
+  assert.equal(projects.length, 10, 'AURA changes should not add a duplicate case study');
   assert.equal(aura.liveUrl, 'https://aurapremiumstreetwear.netlify.app/');
   assert.equal(aura.repository, 'https://github.com/mouadbusni/AURA-V9-main');
   assert.ok(projects.some(p => p.id === 'offrue'), 'OFFRUE remains a separate case');

@@ -14,7 +14,7 @@ test('Frame & Fade is listed exactly once and its live browser library is linked
   assert.equal(project.liveUrl,'https://frame-and-fade-preview.pages.dev/');
   assert.equal(project.repository,'https://github.com/mouadbusni/Movie');
   assert.equal(project.sourceBranch,'design/frame-and-fade-cinema-2026');
-  assert.equal(projects.length,9);
+  assert.equal(projects.length, 10);
 });
 
 test('project card uses a genuine screenshot saved as JPEG, not an invented concept cover',()=>{
