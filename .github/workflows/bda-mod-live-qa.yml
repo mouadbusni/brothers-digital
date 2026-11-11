@@ -30,7 +30,9 @@ jobs:
           test "$(head -c 4 /tmp/mod-cover.webp)" = 'RIFF'
           test "$(dd if=/tmp/mod-cover.webp bs=1 skip=8 count=4 status=none)" = 'WEBP'
           test "$(wc -c </tmp/mod-cover.webp)" -gt 8000
-          echo "PASS real MoD screenshot ($(wc -c </tmp/mod-cover.webp) bytes)"
+          test "$(wc -c </tmp/mod-cover.webp)" -eq 23450
+          echo '239939878dd439c407357fe5fa25484821259ea4783320e225453c7e77d2be5e  /tmp/mod-cover.webp' | sha256sum --check --status
+          echo "PASS exact owner-provided MoD cover (SHA-256, 23450 bytes)"
           curl --fail --location --retry 6 --retry-delay 3 --max-time 40 'https://mod-portfolio.pages.dev/' -o /tmp/mod-live.html
           grep -Eqi 'MoD|Mouad' /tmp/mod-live.html
           echo 'PASS MoD live Cloudflare destination'
