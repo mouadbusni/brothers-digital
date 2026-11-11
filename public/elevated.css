@@ -97,3 +97,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .case-theme-autopro .case-source-grid{background:#e2263f38;border-color:#e2263f38}
 .case-theme-autopro .case-source-grid>a{background:#242424}
 .case-theme-autopro .case-source-grid>a:hover{background:#333}
+
+
+/* MoD personal portfolio: preserve its distinctive black/violet identity inside BDA work. */
+.project-fieldnotes .project-art{background:#08070D;color:#f0ebff}
+.project-fieldnotes .repo-cover{object-fit:cover;object-position:center top}
+.project-fieldnotes .project-badge{color:#e8dcff;background:#0a0818e8;border-color:#8b5cff99}
+.project-fieldnotes .project-visit{color:#49366c}
+.case-theme-fieldnotes{--case-bg:#08070D;--case-fg:#f0ebff;--case-accent:#8b5cff}
+.case-theme-fieldnotes .case-page-cover{padding:0;background:#08070D}
+.case-theme-fieldnotes .case-page-cover>img{display:block;width:100%;height:auto;object-fit:cover;object-position:center top;box-shadow:none}
+.case-theme-fieldnotes .case-code{background:#100d1c;border-color:#8b5cff55}
+.case-theme-fieldnotes .case-stack li{border-color:#8b5cff66}
+.case-theme-fieldnotes .case-source-grid{background:#8b5cff32;border-color:#8b5cff32}
+.case-theme-fieldnotes .case-source-grid>a{background:#171128}
+.case-theme-fieldnotes .case-source-grid>a:hover{background:#231937}
+@media(max-width:760px){.project-fieldnotes .project-source{align-items:flex-start;flex-wrap:wrap}}
