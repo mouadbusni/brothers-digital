@@ -1,5 +1,32 @@
 export const projects = [
   {
+    id:'am-elite-drive', title:'AM ELITE DRIVE', image:'am-elite-drive',
+    cover:'/assets/am-elite-drive-live.webp', theme:'am-elite-drive', color:'#0b1019',
+    repository:'https://github.com/mouadbusni/casablanca-luxe-drive',
+    repositoryName:'mouadbusni / casablanca-luxe-drive',
+    sourceBranch:'hosting/am-elite-drive-pages-v1',
+    liveUrl:'https://am-elite-drive.pages.dev/',
+    stack:['React','TypeScript','TanStack Router','Cloudflare Pages'],
+    card:['La location premium à Casablanca, entre photographie automobile et détails maîtrisés.','Premium car rental in Casablanca, balancing automotive photography and considered interactions.'],
+    type:['Site en ligne · Location automobile premium','Live website · Premium car rental'],
+    headline:['Prendre la route.\\nÀ sa façon.','Take the road.\\nOn your terms.'],
+    summary:['Un site automobile publié pour AM ELITE DRIVE, articulé autour d’une sélection de véhicules, d’une photographie immersive et d’un parcours de demande de location adapté aux écrans mobiles.','A published website for AM ELITE DRIVE, combining a curated vehicle gallery, cinematic automotive photography and a mobile-friendly rental enquiry journey.'],
+    challenge:['Associer l’élégance d’un site automobile premium à un choix de véhicule et à une demande simples, sans présenter des disponibilités, tarifs ou réservations comme confirmés en ligne.','Combine a premium automotive presentation with straightforward vehicle selection and enquiries, without suggesting that availability, prices or bookings are confirmed online.'],
+    approach:['Une direction sombre, aux reflets bleus, met les photographies au premier plan. Les transitions de véhicules, les révélations au défilement et la typographie donnent du rythme ; le formulaire prépare un message de demande que le visiteur choisit ensuite d’envoyer.','A restrained black-and-blue direction puts the vehicles first. Cinematic image transitions, scroll reveals and editorial typography shape the experience; the enquiry form prepares a message for the visitor to review and send separately.'],
+    decisions:[
+      ['Conserver une hiérarchie sobre : image automobile, modèle, caractéristiques et accès direct à la demande.','Faire reposer les animations sur des styles légers, avec une alternative pour les personnes sensibles au mouvement.','Tester les sélections, la navigation, le responsive et la préparation de demande sur le site réellement déployé.'],
+      ['Give the vehicle photograph, model and key specifications a clear visual hierarchy with a direct enquiry path.','Use lightweight motion with a reduced-motion alternative and avoid heavy scroll effects on touch devices.','Verify fleet selection, mobile navigation, responsiveness and enquiry preparation on the deployed website.']
+    ],
+    terrain:[['Direction artistique automobile','Développement React / TypeScript','Animation & accessibilité'],['Automotive art direction','React / TypeScript development','Motion & accessibility']],
+    note:['Capture réelle du site AM ELITE DRIVE publié sur Cloudflare Pages. Le formulaire prépare une demande : rien n’est envoyé ni réservé automatiquement. Disponibilités, tarifs et modalités à confirmer auprès de l’entreprise.','Real screenshot of the AM ELITE DRIVE website deployed on Cloudflare Pages. The form prepares an enquiry; nothing is automatically sent or booked. Vehicle availability, prices and rental terms require company confirmation.'],
+    quote:['L’EXPÉRIENCE\\nAVANT LE DÉPART.','THE EXPERIENCE\\nBEFORE THE DRIVE.'],
+    sourceFiles:[
+      {path:'src/components/site/Hero.tsx',label:['Un accueil cinématographique','A cinematic first impression'],detail:['Mise en scène des photographies, transitions et choix du véhicule vedette.','Vehicle photography, motion and featured car selection.']},
+      {path:'src/components/site/Collection.tsx',label:['La flotte au premier plan','Put the fleet first'],detail:['Présentation éditoriale de la sélection automobile et accès aux demandes.','Editorial vehicle collection with clear links to enquiry.']},
+      {path:'src/components/site/Reserve.tsx',label:['Une demande sans fausse promesse','An enquiry without false promises'],detail:['Choix du véhicule, contrôle des dates et aperçu du message avant envoi manuel.','Car and date selection with a reviewable message before manual sending.']}
+    ],
+  },
+  {
     id:'offrue', title:'OFFRUE', image:'offrue', cover:'/assets/offrue-cover.jpg', theme:'offrue', color:'#151515',
     repository:'https://github.com/mouadbusni/AURA-V9-main', repositoryName:'mouadbusni / AURA-V9-main',
     sourceBranch:'brand/offrue-streetwear',

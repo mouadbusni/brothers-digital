@@ -7,7 +7,7 @@ A bilingual portfolio for Brothers Digital, an independent studio building websi
 ## What is included
 
 - Separate Home, Work, Services, Studio and Contact pages in French and English.
-- Nine case studies, including OFFRUE, with project filters, gallery and list views, and accessible image previews.
+- Ten case studies, including AM ELITE DRIVE and OFFRUE, with project filters, gallery and list views, and accessible image previews.
 - A custom WebGL homepage sculpture and three distinct Studio scenes for Design, Code and Strategy.
 - Keyboard navigation, reduced-motion support, responsive layouts and local fonts.
 - A guided project brief and an enquiry form backed by Cloudflare D1.
@@ -98,7 +98,7 @@ Edit presentation in `site-source/`. Run `node scripts/build-content.mjs` to reg
 | Studio | `/fr/studio/` | `/en/studio/` |
 | Contact | `/fr/contact/` | `/en/contact/` |
 
-`/` serves French. Case studies extend the Work routes with `offrue`, `frame-and-fade`, `sahara-velocity`, `aura`, `autopro`, `fieldnotes`, `amine`, `archive` or `identity`. Language switching preserves the corresponding page and supported filter state.
+`/` serves French. Case studies extend the Work routes with `am-elite-drive`, `offrue`, `frame-and-fade`, `sahara-velocity`, `aura`, `autopro`, `fieldnotes`, `amine`, `archive` or `identity`. Language switching preserves the corresponding page and supported filter state.
 
 ## Deployment and checks
 

@@ -12,7 +12,7 @@ test('OFFRUE is a distinct live streetwear concept and never replaces AURA', () 
   assert.ok(project);
   assert.equal(projects.filter(p => p.id === 'offrue').length, 1);
   assert.ok(projects.some(p => p.id === 'aura'));
-  assert.equal(projects.length, 9);
+  assert.equal(projects.length, 10);
   assert.equal(project.liveUrl, 'https://offrue.pages.dev/');
   assert.equal(project.repository, 'https://github.com/mouadbusni/AURA-V9-main');
   assert.equal(project.sourceBranch, 'brand/offrue-streetwear');
