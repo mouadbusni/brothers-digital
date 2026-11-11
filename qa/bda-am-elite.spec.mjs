@@ -36,7 +36,7 @@ test('live FR/EN work listings both feature one automotive project and no broken
    const image=cards.locator('img.repo-cover');
    await image.scrollIntoViewIfNeeded();
    await expect.poll(async()=>image.evaluate(el=>el.complete&&el.naturalWidth>800)).toBe(true);
-   await expect(cards.getByRole('link',{name:/Voir le site|Visit website/i})).toHaveAttribute('href','https://am-elite-drive.pages.dev/');
+   await expect(cards.getByRole('link',{name:/Visiter le site|Visit website/i})).toHaveAttribute('href','https://am-elite-drive.pages.dev/');
  }
 });
 
