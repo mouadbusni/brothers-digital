@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {projects,projectAsset} from '../site-source/projects.mjs';
@@ -58,5 +59,15 @@ test('MoD case keeps its violet style without modifying other BDA identities',()
     assert(css.includes('.project-fieldnotes .project-art{background:#08070D;color:#f0ebff}'));
     assert(css.includes('.case-theme-fieldnotes{--case-bg:#08070D;--case-fg:#f0ebff;--case-accent:#8b5cff}'));
     assert(css.includes('.project-autopro .project-art{background:#202020;color:#f4f4f4}'));
+  }
+});
+
+test('owner-supplied screenshot is used identically in both BDA assets',()=>{
+  const expectedSha256='239939878dd439c407357fe5fa25484821259ea4783320e225453c7e77d2be5e';
+  for(const dir of ['public','site-source']){
+    const filename=resolve(root,dir,'assets/mod-portfolio-live.webp');
+    const content=readFileSync(filename);
+    assert.equal(content.length,23450,'user-supplied screenshot optimized size');
+    assert.equal(createHash('sha256').update(content).digest('hex'),expectedSha256);
   }
 });
