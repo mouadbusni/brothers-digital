@@ -108,7 +108,7 @@ export const projects = [
     ],
   },
   {
-    id:'fieldnotes', title:'MoD Portfolio', image:'portfolio', cover:'/assets/mod-portfolio-live.webp',
+    id:'fieldnotes', title:'MoD Portfolio', image:'portfolio', cover:'/assets/mod-portfolio-original.jpeg',
     theme:'fieldnotes', color:'#08070D',
     repository:'https://github.com/mouadbusni/MoD_Portfolio',repositoryName:'mouadbusni / MoD_Portfolio',
     sourceBranch:'security/mod-keyless-portfolio-guide-v4',

@@ -40,16 +40,17 @@ test('case accurately credits the personal project and the no-Gemini experience'
   assert(mod.decisions[1].some(x=>x.includes('77.37 MiB')));
 });
 
-test('actual MoD live capture is a valid WebP in BOTH BDA asset destinations',()=>{
-  assert.equal(mod.cover,'/assets/mod-portfolio-live.webp');
+test('MoD case uses untouched user-uploaded JPEG in BOTH BDA asset destinations',()=>{
+  assert.equal(mod.cover,'/assets/mod-portfolio-original.jpeg');
   assert.equal(projectAsset(mod),mod.cover);
   for(const dir of ['public','site-source']){
-    const path=resolve(root,dir,'assets/mod-portfolio-live.webp');
+    const path=resolve(root,dir,'assets/mod-portfolio-original.jpeg');
     assert(existsSync(path),path);
     const bytes=readFileSync(path);
-    assert(bytes.length>8000,'Screenshot asset must not be empty');
-    assert.equal(bytes.toString('ascii',0,4),'RIFF');
-    assert.equal(bytes.toString('ascii',8,12),'WEBP');
+    assert.equal(bytes.length,234242,'Do not recompress the user-provided 234 KB screenshot');
+    assert.equal(bytes[0],0xff);
+    assert.equal(bytes[1],0xd8);
+    assert.equal(bytes[2],0xff);
   }
 });
 
@@ -63,11 +64,11 @@ test('MoD case keeps its violet style without modifying other BDA identities',()
 });
 
 test('owner-supplied screenshot is used identically in both BDA assets',()=>{
-  const expectedSha256='239939878dd439c407357fe5fa25484821259ea4783320e225453c7e77d2be5e';
+  const expectedSha256='74a084869cb8bda39148f9df92f6b351fb36202f51799dc49a15b8134a829baf';
   for(const dir of ['public','site-source']){
-    const filename=resolve(root,dir,'assets/mod-portfolio-live.webp');
+    const filename=resolve(root,dir,'assets/mod-portfolio-original.jpeg');
     const content=readFileSync(filename);
-    assert.equal(content.length,23450,'user-supplied screenshot optimized size');
+    assert.equal(content.length,234242,'exact original screenshot size, no re-encoding');
     assert.equal(createHash('sha256').update(content).digest('hex'),expectedSha256);
   }
 });
