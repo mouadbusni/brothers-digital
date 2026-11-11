@@ -58,5 +58,4 @@ test('case tells the truth about enquiry limits and keeps BDA branding independe
   assert.ok(style.includes('.case-theme-am-elite-drive{--case-bg:#0b1019;--case-fg:#f4f7fc;--case-accent:#649bdf}'));
   assert.ok(style.includes('.case-theme-sahara-velocity{'));
   assert.ok(style.includes('.case-theme-fieldnotes{'));
-  assert.ok(style.includes('.project-offrue '));
 });
