@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 import { projects, projectAsset } from '../site-source/projects.mjs';
 import { enhanceDocument } from '../site-source/enhancements.mjs';
 import { pageRoutes, pageNavigation, pageFooter, documentLinks, mainPages } from '../site-source/page-templates.mjs';
-const origin='https://brothers-digital-studio.wisesnow.chatgpt.site';
+const origin='https://brothers-digital.pages.dev';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const lines=s=>s.split(/\n|\\n/).map(esc).join('<br>');
 const t=(language,fr,en)=>language==='fr'?fr:en;
@@ -28,8 +28,36 @@ function finish(html,language,url,alternate,title,description){
   html=html.replace(/<html[^>]*>/,`<html lang="${language}" data-motion="on" data-page="${kind}" data-alternate-path="${alternate}">`);
   html=html.replace(/<title>[\s\S]*?<\/title>/,`<title>${esc(title)}</title>`).replace(/<meta name="description"[^>]*>/,`<meta name="description" content="${esc(description)}">`);
   html=html.replace(/<meta property="og:title"[^>]*>/,`<meta property="og:title" content="${esc(title)}">`).replace(/<meta property="og:description"[^>]*>/,`<meta property="og:description" content="${esc(description)}">`).replace(/<meta property="og:url"[^>]*>/,`<meta property="og:url" content="${origin+url}">`).replace(/<link rel="canonical"[^>]*>/,`<link rel="canonical" href="${origin+url}">`);
+  // Search engines and social previews should use the same primary domain.
+  html=html.replace(/<meta property="og:image"[^>]*>/,`<meta property="og:image" content="${origin}/assets/identity-1536.webp">`);
+  if(kind!=='not-found')html=html.replace('</head>',
+    '<meta name="robots" content="index,follow,max-image-preview:large">'+
+    '<meta name="twitter:card" content="summary_large_image">'+
+    '<meta property="og:site_name" content="Brothers Digital"></head>');
   const fr=language==='fr'?url:alternate,en=language==='en'?url:alternate;
-  html=html.replace('</head>',`<link rel="alternate" hreflang="fr" href="${origin+fr}"><link rel="alternate" hreflang="en" href="${origin+en}"><link rel="alternate" hreflang="x-default" href="${origin+fr}"><meta property="og:locale" content="${language==='fr'?'fr_FR':'en_GB'}"><script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'Brothers Digital',url:origin,logo:origin+'/assets/favicon.svg',sameAs:['https://www.instagram.com/brothers_digital_agency/']})}</script></head>`);
+  const organizationId=origin+'/#organization';
+  const websiteId=origin+'/#website';
+  const seoGraph={'@context':'https://schema.org','@graph':[
+    {'@type':'Organization','@id':organizationId,name:'Brothers Digital',
+      alternateName:['Brothers Digital Agency','BDA'],url:origin+'/fr/',
+      logo:origin+'/assets/favicon.svg',
+      description:'Independent Moroccan digital studio creating websites, applications and visual identities.',
+      areaServed:{'@type':'Country',name:'Morocco'},
+      sameAs:['https://www.instagram.com/brothers_digital_agency/']},
+    {'@type':'WebSite','@id':websiteId,url:origin+'/',name:'Brothers Digital',
+      inLanguage:['fr','en'],publisher:{'@id':organizationId}},
+    {'@type':'WebPage','@id':origin+url+'#webpage',url:origin+url,name:title,description,
+      inLanguage:language,isPartOf:{'@id':websiteId},about:{'@id':organizationId}}
+  ]};
+  if(kind==='case'){
+    const project=projects.find(p=>url.endsWith('/'+p.id+'/'));
+    if(project)seoGraph['@graph'].push({'@type':'BreadcrumbList',itemListElement:[
+      {'@type':'ListItem',position:1,name:t(language,'Accueil','Home'),item:origin+pageRoutes[language].home},
+      {'@type':'ListItem',position:2,name:t(language,'Projets','Work'),item:origin+pageRoutes[language].work},
+      {'@type':'ListItem',position:3,name:project.title,item:origin+url}
+    ]});
+  }
+  html=html.replace('</head>',`<link rel="alternate" hreflang="fr" href="${origin+fr}"><link rel="alternate" hreflang="en" href="${origin+en}"><link rel="alternate" hreflang="x-default" href="${origin+fr}"><meta property="og:locale" content="${language==='fr'?'fr_FR':'en_GB'}"><script type="application/ld+json">${JSON.stringify(seoGraph)}</script></head>`);
   html=html.replace(/(href|src)="\/(styles\.css|v2\.css|multipage\.css|elevated\.css|living\.css|living\.js|studio-3d\.css|edition\.css|studio-3d\.js|viewer\.js|studio\.js|common\.js|work\.js|services\.js|contact\.js|sculpture\.js|case\.js)"/g,(_,attr,file)=>`${attr}="/${file}?v=${stamp}"`);
   if(language==='en')html=html.replaceAll('>MAROC <span','>MOROCCO <span').replaceAll('Sculpture interactive : trois formes interconnectées','Interactive sculpture: three connected forms').replaceAll('Aperçu du portfolio personnel MoD — Field Notes','Preview of the personal portfolio MoD — Field Notes').replaceAll('Concept d’interface AMINE AI inspiré de la culture marocaine','AMINE AI interface concept inspired by Moroccan culture').replaceAll('Site personnel HAMMOU — The Sound Archive, collection musicale et visuelle','HAMMOU — The Sound Archive personal music and visual website').replaceAll('Identité visuelle Brothers Digital : logo interlock, graphite, ivoire et olive','Brothers Digital visual identity: interlock logo, graphite, ivory and olive').replaceAll('aria-label="Switch to English"','aria-label="Passer en français"').replaceAll('aria-label="Navigation principale"','aria-label="Main navigation"').replaceAll('aria-label="Navigation mobile"','aria-label="Mobile navigation"').replaceAll('aria-label="Filtrer les projets"','aria-label="Filter projects"').replaceAll('aria-label="Brothers Digital — Accueil"','aria-label="Brothers Digital — Home"').replaceAll('aria-label="Ouvrir le menu"','aria-label="Open menu"');
   return html;

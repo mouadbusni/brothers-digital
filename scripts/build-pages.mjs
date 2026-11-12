@@ -6,7 +6,7 @@ import { build } from 'esbuild';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'dist-pages');
-const sourceOrigin = 'https://brothers-digital-studio.wisesnow.chatgpt.site';
+const sourceOrigin = 'https://brothers-digital.pages.dev';
 const value = process.env.SITE_ORIGIN;
 if (!value) throw new Error('Set SITE_ORIGIN to your production address, for example https://brothers-digital.pages.dev');
 const url = new URL(value);
