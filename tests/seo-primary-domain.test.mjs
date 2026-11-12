@@ -12,7 +12,7 @@ test('every indexable route has a single correct Pages canonical and crawl direc
     assert.ok(!html.includes(old),'Old origin in '+route);
     const canon=[...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(x=>x[1]);
     assert.equal(canon.length,1,'Exactly one canonical on '+route);
-    assert.equal(canon[0],origin+(route==='/'?'/fr/':route));
+    assert.equal(canon[0],origin+(route==='/'?'/fr/':route==='/404/'?'/fr/404/':route));
     if(route.endsWith('/404/')){
       assert.match(html,/<meta name="robots" content="noindex,follow">/);
       continue;
