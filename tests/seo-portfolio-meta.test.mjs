@@ -13,8 +13,9 @@ test('case studies have distinct French and English titles with specific project
     const en=pages['/en/work/'+p.id+'/'];
     assert.ok(fr&&en,'Missing localized case study: '+p.id);
     assert.notEqual(title(fr),title(en),'Duplicate bilingual title: '+p.id);
-    assert.ok(title(fr).includes(p.title),'Missing project name in French: '+p.id);
-    assert.ok(title(en).includes(p.title),'Missing project name in English: '+p.id);
+    const escapedName=p.title.replaceAll('&','&amp;');
+    assert.ok(title(fr).includes(escapedName),'Missing project name in French: '+p.id);
+    assert.ok(title(en).includes(escapedName),'Missing project name in English: '+p.id);
     assert.ok(!title(fr).includes('Brothers Digital — Brothers Digital'));
     assert.ok(!title(en).includes('Brothers Digital — Brothers Digital'));
   }
