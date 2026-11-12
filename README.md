@@ -2,7 +2,7 @@
 
 A bilingual portfolio for Brothers Digital, an independent studio building websites, applications and visual identities.
 
-**[Visit the website](https://brothers-digital-studio.wisesnow.chatgpt.site)** · Français / English
+**[Visit the website](https://brothers-digital.pages.dev/fr/)** · Français / English
 
 ## What is included
 
@@ -117,3 +117,9 @@ For a free `.pages.dev` address, use the separate `build:pages` target and follo
 ## Attribution
 
 Bundled fonts retain their [typeface license](public/assets/typeface-license.txt). Third-party components and retained tooling keep their supplied license notices in `vendor/` and `scripts/vite/`. Project provenance is recorded in `site-source/projects.mjs` and `docs/github-project-review.json`.
+
+## Primary search address
+
+The canonical BDA website is **https://brothers-digital.pages.dev** (French at `/fr/`, English at `/en/`). The older `chatgpt.site` edition is a legacy deployment and should not be submitted to search engines as the primary website. Canonicals, alternate-language links and the sitemap now use the Cloudflare Pages production origin by default, and `SITE_ORIGIN` determines the Pages build's deployed origin.
+
+For Google indexing verification and the remaining account-owner steps, see [SEO launch checklist](docs/seo-indexing.md).
