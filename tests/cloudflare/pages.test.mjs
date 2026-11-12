@@ -14,12 +14,12 @@ const env = { ASSETS: { fetch: async () => new Response('asset', { status: 200 }
 
 test('Pages exports every content page and rewrites metadata to the deployment origin', () => {
   const origin = new URL(read('index.html').match(/rel="canonical" href="([^"]+)"/)[1]).origin;
-  assert.notEqual(origin, 'https://brothers-digital-studio.wisesnow.chatgpt.site');
+  assert.notEqual(origin, 'https://brothers-digital.pages.dev');
   for (const [route] of Object.entries(pages)) {
     if (route.endsWith('/404/')) continue;
     const html = read(route.slice(1) + 'index.html');
     assert.ok(html.includes(origin));
-    assert.ok(!html.includes('https://brothers-digital-studio.wisesnow.chatgpt.site'));
+    assert.ok(!html.includes('https://brothers-digital.pages.dev'));
     assert.equal(invokes(route), false, `${route} should be served as a static page`);
     if (route !== '/') assert.equal(invokes(route.replace(/\/$/, '')), false);
   }

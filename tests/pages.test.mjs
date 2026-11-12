@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
 const pages = JSON.parse(readFileSync(new URL('../generated/pages.json', import.meta.url), 'utf8'));
-const origin = 'https://brothers-digital-studio.wisesnow.chatgpt.site';
+const origin = 'https://brothers-digital.pages.dev';
 for (const [route, html] of Object.entries(pages)) {
   test(`${route} has a complete localized document with valid internal links and assets`, () => {
     assert.equal((html.match(/<h1\b/g) || []).length, 1, 'Exactly one page heading');
