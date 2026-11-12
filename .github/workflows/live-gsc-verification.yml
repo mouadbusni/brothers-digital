@@ -1,0 +1,44 @@
+name: Verify published BDA Search Console HTML tag
+on:
+  push:
+    branches: [qa/bda-gsc-live-verification-2026-11]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Confirm GSC tag on public root, FR, and EN documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          token='pBRQ1K6E0VWkfEaK21q8tjm8PTdeifob8AGWDCPnp0U'
+          for page in root fr en; do
+            case "$page" in
+              root) path='/' ;;
+              fr) path='/fr/' ;;
+              en) path='/en/' ;;
+            esac
+            url="https://brothers-digital.pages.dev$path"
+            found=false
+            for attempt in $(seq 1 16); do
+              if curl --fail --silent --show-error --location --max-time 20 "$url" -o /tmp/gsc-bda.html &&
+                grep -Fq "name=\"google-site-verification\" content=\"$token\"" /tmp/gsc-bda.html; then
+                  found=true
+                  break
+              fi
+              sleep 5
+            done
+            if [ "$found" != true ]; then
+              echo "::error::Verification HTML meta tag not served at $url"
+              exit 1
+            fi
+            count=$(grep -o 'name="google-site-verification"' /tmp/gsc-bda.html | wc -l)
+            test "$count" -eq 1
+            grep -Fq '<link rel="canonical"' /tmp/gsc-bda.html
+            echo "PASS: $url (HTTP 200, exact token, single GSC meta tag and canonical)"
+          done
