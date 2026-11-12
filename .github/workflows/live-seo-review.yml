@@ -1,0 +1,23 @@
+name: BDA live production SEO verification
+
+on:
+  push:
+    branches: [qa/bda-live-seo-2026-11]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-live-seo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out QA-only source branch
+        uses: actions/checkout@v4
+      - name: Use Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify live website, robots, sitemap, metadata and images
+        run: node qa/check-live-seo.mjs
