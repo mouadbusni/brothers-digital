@@ -1,0 +1,31 @@
+name: Regenerate BDA portfolio SEO review artifacts
+on:
+  push:
+    branches: [seo/bda-cases-metadata-audit-2026-11]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout SEO branch
+        uses: actions/checkout@v4
+        with:
+          ref: seo/bda-cases-metadata-audit-2026-11
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regenerate localized documents and sitemap
+        run: node scripts/build-content.mjs
+      - name: Commit generated pages
+        run: |
+          git add generated/pages.json public/robots.txt public/sitemap.xml
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Regenerate bilingual case page metadata"
+            git push origin HEAD:refs/heads/seo/bda-cases-metadata-audit-2026-11
+          fi
