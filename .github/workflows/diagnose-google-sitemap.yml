@@ -1,0 +1,62 @@
+name: Diagnose BDA Google sitemap fetch
+
+on:
+  push:
+    branches: [qa/bda-sitemap-fetch-2026-11]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Fetch sitemap as visitor and Googlebot-like client
+        shell: bash
+        run: |
+          set -euo pipefail
+          site='https://brothers-digital.pages.dev'
+          for agent in 'Mozilla/5.0 Chrome/132.0' 'Googlebot/2.1 (+http://www.google.com/bot.html)'; do
+            echo "Checking User-Agent: $agent"
+            curl --location --silent --show-error --fail --max-time 25 \
+              --user-agent "$agent" --dump-header /tmp/headers.txt \
+              --output /tmp/sitemap.xml --write-out 'HTTP: %{http_code} final=%{url_effective} redirects=%{num_redirects} content_type=%{content_type} size=%{size_download}\n' \
+              "$site/sitemap.xml"
+            sed -n '1,18p' /tmp/headers.txt
+            grep -iq '^content-type: .*\(xml\|text/plain\)' /tmp/headers.txt
+            test -s /tmp/sitemap.xml
+            python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from urllib.parse import urlparse
+          root=ET.parse('/tmp/sitemap.xml').getroot()
+          ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
+          assert root.tag == ns+'urlset', root.tag
+          urls=[el.text for el in root.findall('.//'+ns+'loc')]
+          assert len(urls)==30, (len(urls),urls)
+          assert len(set(urls))==len(urls)
+          assert all(urlparse(u).netloc=='brothers-digital.pages.dev' and urlparse(u).scheme=='https' for u in urls)
+          print('Sitemap XML parsed successfully; 30 distinct https URLs all on correct origin.')
+          PY
+          done
+          echo "Checking HEAD endpoint"
+          curl --head --location --silent --show-error --max-time 25 "$site/sitemap.xml"
+          echo "Checking robots.txt"
+          curl --fail --location --silent --show-error --max-time 25 "$site/robots.txt" -o /tmp/robots.txt
+          cat /tmp/robots.txt
+          grep -Fx 'Sitemap: https://brothers-digital.pages.dev/sitemap.xml' /tmp/robots.txt
+          echo 'SUCCESS: Public sitemap returned valid XML for both visitor and Googlebot-like UAs.'
+      - name: Check representative sitemap pages and crawl metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          for path in /fr/ /en/ /fr/services/ /fr/projets/; do
+            curl --silent --show-error --location --fail --max-time 30 \
+              --user-agent 'Googlebot/2.1 (+http://www.google.com/bot.html)' \
+              --output /tmp/page.html --write-out "$path: HTTP %{http_code}, %{content_type}\n" \
+              "https://brothers-digital.pages.dev$path"
+            grep -q 'rel="canonical"' /tmp/page.html
+            ! grep -q 'noindex' /tmp/page.html
+          done
+          echo "SUCCESS: Representative pages public and indexable"
