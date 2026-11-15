@@ -2,14 +2,14 @@ import { projects, projectAsset } from './projects.mjs';
 import { homePage } from './home-page.mjs';
 
 export const pageRoutes = {
-  fr: { home: '/fr/', work: '/fr/projets/', services: '/fr/services/', studio: '/fr/studio/', contact: '/fr/contact/' },
-  en: { home: '/en/', work: '/en/work/', services: '/en/services/', studio: '/en/studio/', contact: '/en/contact/' },
+  fr: { home: '/fr/', work: '/fr/projets/', services: '/fr/services/', studio: '/fr/studio/', contact: '/fr/contact/', market: '/fr/marche/' },
+  en: { home: '/en/', work: '/en/work/', services: '/en/services/', studio: '/en/studio/', contact: '/en/contact/', market: '/en/market/' },
 };
 
 const text = (language, fr, en) => language === 'fr' ? fr : en;
 const labels = {
-  fr: { home: 'Accueil', work: 'Projets', services: 'Services', studio: 'Le studio', contact: 'Contact' },
-  en: { home: 'Home', work: 'Work', services: 'Services', studio: 'The studio', contact: 'Contact' },
+  fr: { home: 'Accueil', work: 'Projets', services: 'Services', studio: 'Le studio', contact: 'Contact', market: 'Boutique' },
+  en: { home: 'Home', work: 'Work', services: 'Services', studio: 'The studio', contact: 'Contact', market: 'Market' },
 };
 
 export function pageNavigation(header, language, active) {
@@ -21,6 +21,9 @@ export function pageNavigation(header, language, active) {
     .replaceAll('href="#contact"', `href="${routes.contact}"`)
     .replaceAll('data-fr="Expertises" data-en="Expertise">Expertises', 'data-fr="Services" data-en="Services">Services');
   let html = localize(header);
+  const marketLink = `<a class="market-nav-link" href="${routes.market}">${labels[language].market}<span aria-hidden="true"> ↗</span></a>`;
+  html = html.replace('</nav>', `${marketLink}</nav>`);
+  html = html.replace('</nav>', `${marketLink}</nav>`);
   const current = routes[active === 'case' ? 'work' : active];
   if (current) html = html.replaceAll(`href="${current}"`, `href="${current}" aria-current="page"`);
   return html;
