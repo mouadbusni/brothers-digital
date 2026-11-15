@@ -22,8 +22,7 @@ export function pageNavigation(header, language, active) {
     .replaceAll('data-fr="Expertises" data-en="Expertise">Expertises', 'data-fr="Services" data-en="Services">Services');
   let html = localize(header);
   const marketLink = `<a class="market-nav-link" href="${routes.market}">${labels[language].market}<span aria-hidden="true"> ↗</span></a>`;
-  html = html.replace('</nav>', `${marketLink}</nav>`);
-  html = html.replace('</nav>', `${marketLink}</nav>`);
+  html = html.replace(/<\/nav>/g, `${marketLink}</nav>`);
   const current = routes[active === 'case' ? 'work' : active];
   if (current) html = html.replaceAll(`href="${current}"`, `href="${current}" aria-current="page"`);
   return html;
