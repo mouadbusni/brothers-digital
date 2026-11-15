@@ -116,6 +116,12 @@ export function marketPage(language, pageRoutes) {
       '<meta name="theme-color" content="#11130f">' +
       '<title>BDA Market — ' + tr('Éditions créatives originales', 'Original creative editions') + '</title>' +
       '<meta name="description" content="' + tr('BDA Market rassemble les créations numériques originales du studio Brothers Digital : web, identité, UI, 3D et ressources créatives.', 'BDA Market is the home of original digital creations by Brothers Digital: web, identity, UI, 3D and creative resources.') + '">' +
+      '<meta property="og:title" content="BDA Market">' +
+      '<meta property="og:description" content="' + tr('Les créations numériques originales de Brothers Digital.', 'Original digital creations from Brothers Digital.') + '">' +
+      '<meta property="og:type" content="website">' +
+      '<meta property="og:url" content="' + route + '">' +
+      '<meta property="og:image" content="/assets/identity-1536.webp">' +
+      '<link rel="canonical" href="' + route + '">' +
       '<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">' +
       '<link rel="preload" as="font" href="/assets/studio-bold.woff2" type="font/woff2" crossorigin>' +
       '<link rel="stylesheet" href="/market.css"><script defer src="/market.js"></script>' +
