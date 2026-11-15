@@ -7,6 +7,7 @@ A bilingual portfolio for Brothers Digital, an independent studio building websi
 ## What is included
 
 - Separate Home, Work, Services, Studio and Contact pages in French and English.
+- An independent bilingual BDA Market storefront at `/fr/marche/` and `/en/market/`, reserved exclusively for original BDA creations. Initial product cards are clearly marked as concepts until real deliverables, pricing, licensing and checkout are ready.
 - Ten case studies, including AM ELITE DRIVE and OFFRUE, with project filters, gallery and list views, and accessible image previews.
 - A custom WebGL homepage sculpture and three distinct Studio scenes for Design, Code and Strategy.
 - Keyboard navigation, reduced-motion support, responsive layouts and local fonts.
@@ -97,6 +98,7 @@ Edit presentation in `site-source/`. Run `node scripts/build-content.mjs` to reg
 | Services | `/fr/services/` | `/en/services/` |
 | Studio | `/fr/studio/` | `/en/studio/` |
 | Contact | `/fr/contact/` | `/en/contact/` |
+| BDA Market | `/fr/marche/` | `/en/market/` |
 
 `/` serves French. Case studies extend the Work routes with `am-elite-drive`, `offrue`, `frame-and-fade`, `sahara-velocity`, `aura`, `autopro`, `fieldnotes`, `amine`, `archive` or `identity`. Language switching preserves the corresponding page and supported filter state.
 

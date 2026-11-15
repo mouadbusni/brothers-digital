@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import { projects, projectAsset } from '../site-source/projects.mjs';
 import { enhanceDocument } from '../site-source/enhancements.mjs';
 import { pageRoutes, pageNavigation, pageFooter, documentLinks, mainPages } from '../site-source/page-templates.mjs';
+import { marketPage } from '../site-source/market-page.mjs';
 const origin='https://brothers-digital.pages.dev';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const lines=s=>s.split(/\n|\\n/).map(esc).join('<br>');
@@ -20,8 +21,8 @@ const assetMap={'sculpture.png':'sculpture-1024.webp','identity.png':'identity-1
 function images(html,wide=false){html=html.replaceAll('width="1440" height="960"','width="1200" height="750"');for(const[a,b]of Object.entries(assetMap))html=html.replaceAll('/assets/'+a,'/assets/'+b).replaceAll('assets/'+a,'assets/'+b);return html.replace(/<img([^>]*src="\/assets\/(sculpture|identity|portfolio|amine|archive)-(1024|1536|1200)\.webp"[^>]*)>/g,(_,attrs,name,size)=>{const small=name==='identity'?800:640;return `<img${attrs} srcset="/assets/${name}-${small}.webp ${small}w, /assets/${name}-${size}.webp ${size}w" sizes="${wide?'(max-width:760px) 90vw, 92vw':'(max-width:760px) 90vw, 50vw'}">`;});}
 let css=fs.readFileSync('site-source/styles.css','utf8').replaceAll('studio-regular.otf','studio-regular.woff2').replaceAll('studio-bold.otf','studio-bold.woff2').replaceAll("format('opentype')","format('woff2')");
 fs.writeFileSync('public/styles.css',css);
-for(const [from,to]of [['common.js','common.js'],['sculpture.js','sculpture.js'],['v2.css','v2.css'],['multipage.css','multipage.css'],['case.js','case.js'],['work.js','work.js'],['services.js','services.js'],['contact.js','contact.js'],['viewer.js','viewer.js'],['studio.js','studio.js'],['elevated.css','elevated.css'],['living.css','living.css'],['living.js','living.js'],['studio-3d.js','studio-3d.js'],['studio-3d.css','studio-3d.css'],['edition.css','edition.css']]){if(from==='contact.js'){const helper=fs.readFileSync('site-source/submission-state.mjs','utf8').replace(/^export /gm,'');fs.writeFileSync('public/'+to,fs.readFileSync('site-source/'+from,'utf8').replace('/* SUBMISSION_STATE */',helper));}else fs.copyFileSync('site-source/'+from,'public/'+to);}
-const stamp=crypto.createHash('sha256').update(css+['common.js','work.js','services.js','contact.js','case.js','sculpture.js','v2.css','multipage.css','elevated.css','viewer.js','studio.js','submission-state.mjs','living.js','living.css','studio-3d.js','studio-3d.css','edition.css'].map(file=>fs.readFileSync('site-source/'+file,'utf8')).join('')).digest('hex').slice(0,10);
+for(const [from,to]of [['common.js','common.js'],['sculpture.js','sculpture.js'],['v2.css','v2.css'],['multipage.css','multipage.css'],['case.js','case.js'],['work.js','work.js'],['services.js','services.js'],['contact.js','contact.js'],['viewer.js','viewer.js'],['studio.js','studio.js'],['elevated.css','elevated.css'],['living.css','living.css'],['living.js','living.js'],['studio-3d.js','studio-3d.js'],['studio-3d.css','studio-3d.css'],['edition.css','edition.css'],['market.css','market.css'],['market.js','market.js']]){if(from==='contact.js'){const helper=fs.readFileSync('site-source/submission-state.mjs','utf8').replace(/^export /gm,'');fs.writeFileSync('public/'+to,fs.readFileSync('site-source/'+from,'utf8').replace('/* SUBMISSION_STATE */',helper));}else fs.copyFileSync('site-source/'+from,'public/'+to);}
+const stamp=crypto.createHash('sha256').update(css+['common.js','work.js','services.js','contact.js','case.js','sculpture.js','v2.css','multipage.css','elevated.css','viewer.js','studio.js','submission-state.mjs','living.js','living.css','studio-3d.js','studio-3d.css','edition.css','market.css','market.js'].map(file=>fs.readFileSync('site-source/'+file,'utf8')).join('')).digest('hex').slice(0,10);
 function finish(html,language,url,alternate,title,description){
   const kind=Object.entries(pageRoutes[language]).find(([,path])=>path===url)?.[0]||(/\/(?:projets|work)\/[^/]+\/$/.test(url)?'case':'not-found');
   html=localized(html,language);html=enhanceDocument(html,{language,kind,url,projects,pageRoutes});if(kind==='work'||kind==='case')html=html.replace('</head>','<script defer src="/viewer.js"></script></head>');html=html.replace('</head>','<link rel="stylesheet" href="/living.css"><script defer src="/living.js"></script></head>');if(kind==='studio')html=html.replace('</head>','<link rel="stylesheet" href="/studio-3d.css"><script defer src="/studio-3d.js"></script></head>');html=html.replace('</head>','<link rel="stylesheet" href="/edition.css"></head>');html=applyLogo(html);html=images(html,kind==='case');
@@ -58,7 +59,7 @@ function finish(html,language,url,alternate,title,description){
     ]});
   }
   html=html.replace('</head>',`<link rel="alternate" hreflang="fr" href="${origin+fr}"><link rel="alternate" hreflang="en" href="${origin+en}"><link rel="alternate" hreflang="x-default" href="${origin+fr}"><meta property="og:locale" content="${language==='fr'?'fr_FR':'en_GB'}"><script type="application/ld+json">${JSON.stringify(seoGraph)}</script></head>`);
-  html=html.replace(/(href|src)="\/(styles\.css|v2\.css|multipage\.css|elevated\.css|living\.css|living\.js|studio-3d\.css|edition\.css|studio-3d\.js|viewer\.js|studio\.js|common\.js|work\.js|services\.js|contact\.js|sculpture\.js|case\.js)"/g,(_,attr,file)=>`${attr}="/${file}?v=${stamp}"`);
+  html=html.replace(/(href|src)="\/(styles\.css|v2\.css|multipage\.css|elevated\.css|living\.css|living\.js|studio-3d\.css|edition\.css|market\.css|market\.js|studio-3d\.js|viewer\.js|studio\.js|common\.js|work\.js|services\.js|contact\.js|sculpture\.js|case\.js)"/g,(_,attr,file)=>`${attr}="/${file}?v=${stamp}"`);
   if(language==='en')html=html.replaceAll('>MAROC <span','>MOROCCO <span').replaceAll('Sculpture interactive : trois formes interconnectées','Interactive sculpture: three connected forms').replaceAll('Aperçu du portfolio personnel MoD — Field Notes','Preview of the personal portfolio MoD — Field Notes').replaceAll('Concept d’interface AMINE AI inspiré de la culture marocaine','AMINE AI interface concept inspired by Moroccan culture').replaceAll('Site personnel HAMMOU — The Sound Archive, collection musicale et visuelle','HAMMOU — The Sound Archive personal music and visual website').replaceAll('Identité visuelle Brothers Digital : logo interlock, graphite, ivoire et olive','Brothers Digital visual identity: interlock logo, graphite, ivory and olive').replaceAll('aria-label="Switch to English"','aria-label="Passer en français"').replaceAll('aria-label="Navigation principale"','aria-label="Main navigation"').replaceAll('aria-label="Navigation mobile"','aria-label="Mobile navigation"').replaceAll('aria-label="Filtrer les projets"','aria-label="Filter projects"').replaceAll('aria-label="Brothers Digital — Accueil"','aria-label="Brothers Digital — Home"').replaceAll('aria-label="Ouvrir le menu"','aria-label="Open menu"');
   return html;
 }
@@ -81,6 +82,17 @@ for(const language of ['fr','en']){
   html=html.replace('<span class="lang-fr is-active">',`<span class="lang-fr${language==='fr'?' is-active':''}">`).replace('<span class="lang-en">',`<span class="lang-en${language==='en'?' is-active':''}">`);
   pages[url]=finish(html,language,url,alternate,page.title,page.description);
  }
+}
+for (const language of ['fr','en']) {
+  const route = pageRoutes[language].market;
+  const alternate = pageRoutes[language === 'fr' ? 'en' : 'fr'].market;
+  const title = language === 'fr'
+    ? 'BDA Market — Éditions créatives originales'
+    : 'BDA Market — Original creative editions';
+  const description = language === 'fr'
+    ? 'Découvrez les ressources numériques originales de Brothers Digital : web, identité, UI, 3D, mouvement et outils créatifs.'
+    : 'Discover original digital resources from Brothers Digital: web, identity, UI, 3D, motion and creative tools.';
+  pages[route] = finish(marketPage(language, pageRoutes), language, route, alternate, title, description);
 }
 pages['/']=pages['/fr/'];
 function caseExperience(p,language){
